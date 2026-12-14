@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amatullah ❤️ — A Little World</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050208;color:#fff;font-family:Manrope,sans-serif;overflow-x:hidden}
+:root{--rose:#ff4d6d;--gold:#e8b98a;--champ:#f7d9b0}
+.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+#bg3d{position:fixed;inset:0;z-index:0}#bg3d canvas{display:block}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;width:min(920px,calc(100% - 24px));border-radius:999px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+nav a{color:#fff;text-decoration:none;font-size:12px;letter-spacing:.14em;font-weight:700;opacity:.85}nav a:hover{opacity:1;color:var(--champ)}
+.logo{font-family:'Great Vibes',cursive;font-size:26px;letter-spacing:0}
+section{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 18px 60px;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,10vw,118px);line-height:.9;margin:14px 0 8px;font-weight:600;text-shadow:0 10px 50px rgba(255,77,109,.45)}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,7vw,72px);line-height:1.02;margin:10px 0}
+p{max-width:680px;line-height:1.75;color:#f3e8e8;font-size:17px}
+.btn{border:0;cursor:pointer;padding:17px 28px;border-radius:999px;font-weight:800;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,#ff4d6d,#a4133c);box-shadow:0 14px 40px rgba(255,77,109,.45),inset 0 1px 0 rgba(255,255,255,.5);transition:.3s}
+.btn:hover{transform:translateY(-2px) scale(1.02)} .btn.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.card{width:min(760px,100%);border-radius:28px;padding:34px 28px;text-align:left}
+.story-line{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,6vw,54px);line-height:1.25;min-height:150px;display:flex;align-items:center;justify-content:center;max-width:900px}
+.gallery{width:min(1180px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+@media(max-width:820px){.gallery{grid-template-columns:repeat(2,1fr)} nav a.hide-m{display:none} .story-line{min-height:190px}}
+@media(max-width:520px){.gallery{grid-template-columns:1fr} section{padding:86px 14px 46px}}
+.photo{border-radius:24px;overflow:hidden;padding:10px;cursor:pointer;transform-style:preserve-3d;transition:transform .45s}
+.photo:hover{transform:translateY(-8px) rotateX(3deg) rotateY(-3deg)}
+.photo img{width:100%;height:340px;object-fit:cover;object-position:center top;border-radius:16px;display:block}
+@media(max-width:520px){.photo img{height:420px}}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 2px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ffd9c5}
+.num{background:rgba(255,255,255,.14);padding:6px 10px;border-radius:999px}
+#viewer{position:fixed;inset:0;z-index:200;background:rgba(2,0,5,.92);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+#viewer.open{display:flex}#viewer img{max-width:min(920px,94vw);max-height:74vh;object-fit:contain;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.vnav{display:flex;gap:12px;margin-top:18px;align-items:center}.vnav button{padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-weight:800}
+.close{position:absolute;top:18px;right:18px;font-size:28px;background:rgba(255,255,255,.14);border:0;color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:300;background:#050208;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#introCanvas{position:absolute;inset:0}
+.intro-inner{position:relative;z-index:2}.big{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,11vw,96px)}
+.answer{margin-top:18px;display:none}.answer.show{display:block;animation:pop .6s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.hint{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.65;margin-top:22px}
+.howto{font-size:13px;line-height:1.7;color:#d8c8c8}
+code{background:rgba(255,255,255,.12);padding:2px 7px;border-radius:6px}
+footer{padding:28px;text-align:center;color:#b9a5a5;font-size:13px;position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div id="bg3d"></div>
+<nav class="glass"><span class="logo">Amatullah ❤️</span><span><a href="#gallery">Moments</a> &nbsp; <a href="#story" class="hide-m">Story</a> &nbsp; <a href="#question">Question</a></span><a href="#question" style="background:#ff4d6d;padding:8px 14px;border-radius:999px">Enter →</a></nav>
+
+<div id="intro"><canvas id="introCanvas"></canvas><div class="intro-inner">
+<div class="eyebrow">A little surprise • just for you</div><p style="font-size:20px;margin:18px auto">Someone has a little surprise for you...</p>
+<div class="big">Amatullah ❤️</div><p style="margin:10px auto 26px">Take a breath. This little world was made with a lot of courage — and a genuine smile.</p>
+<button class="btn glass" id="enterBtn" style="font-size:16px">ENTER MY LITTLE WORLD ✨</button><div class="hint">Tap to enter • No sound • Made for mobile & desktop</div></div></div>
+
+<main id="main" style="visibility:hidden">
+<section id="hero"><div class="eyebrow">Welcome to a little dream</div><h1>Amatullah</h1><p style="font-family:'Great Vibes',cursive;font-size:38px;color:#f7c9c9;margin:0">a collection of little moments</p><p>Scroll slowly. Let the hearts float, the light move, and the story unfold — one little moment at a time.</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px"><a href="#gallery" class="btn" style="text-decoration:none">See the moments ↓</a><a href="#story" class="btn ghost glass" style="text-decoration:none;color:#fff">Read the story</a></div></section>
+
+<section id="gallery"><div class="eyebrow">01 — Gallery</div><h2>A COLLECTION OF<br>LITTLE MOMENTS</h2><p>Every picture has its own little story. ❤️</p><div class="gallery" id="galleryGrid"></div><div class="glass card" style="margin-top:22px"><b>How to add more photos — no coding needed</b><p class="howto">1) Put your photos in the <code>assets</code> folder next to this file.<br>2) Open <code>index.html</code> and find <code>const photos = [ ... ]</code> near the bottom.<br>3) Add one line per photo, like <code>"assets/photo10.jpg",</code> — save, refresh. The gallery, numbering and viewer update automatically. There is no maximum.</p></div></section>
+
+<section id="story"><div class="eyebrow">02 — A little honesty</div><div class="story-line glass" id="storyLine" style="padding:28px;border-radius:28px">Amatullah...</div><div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost glass" id="prevStory">← Previous</button><button class="btn" id="nextStory">Next line →</button></div><p style="font-size:13px;opacity:.7">Tap through the story, or just keep scrolling.</p></section>
+
+<section id="question"><div class="eyebrow">03 — The big little question</div><h2>AMATULLAH, I HAVE<br>A LITTLE QUESTION...</h2><div class="glass card"><p style="font-size:19px">I like you. And I would genuinely love the chance to know you better.</p><p>I am not asking you to promise me anything today. Just give this little connection a chance, and let's see where it takes us.</p><h2 style="font-size:clamp(32px,6vw,52px)">WOULD YOU GIVE US A CHANCE? ❤️</h2><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="yesBtn">YES, LET'S GIVE IT A CHANCE ❤️</button><button class="btn ghost glass" id="slowBtn">LET'S TAKE IT SLOWLY ✨</button></div><div class="answer glass" id="yesAnswer" style="padding:20px;border-radius:20px;margin-top:18px"><b style="font-size:22px">AMATULLAH, YOU JUST MADE MY DAY! ❤️</b><p style="margin:8px 0 0">Here's to getting to know each other and creating beautiful memories.</p></div><div class="answer glass" id="slowAnswer" style="padding:20px;border-radius:20px;margin-top:18px"><b style="font-size:20px">Of course. No rush at all. ❤️</b><p style="margin:8px 0 0">Of course! There's no rush. Let's take our time and enjoy getting to know each other. ❤️</p></div></div></section>
+
+<section id="final"><div class="eyebrow">One last thing</div><h2>One last thing,<br>Amatullah...</h2><div class="glass card" style="text-align:center"><p style="font-size:19px;margin:auto">Whatever your answer is, I'm genuinely glad I found the courage to tell you how I feel.</p><p style="font-family:'Great Vibes',cursive;font-size:34px;color:#ffd6d6;margin:18px 0 0">Made with a little courage, a genuine smile, and lots of ❤️</p></div></section>
+</main>
+
+<div id="viewer"><button class="close" id="closeViewer">×</button><img id="viewerImg" alt="Amatullah photo"><div class="vnav"><button id="prevPhoto">← Previous</button><span id="viewerCount" style="font-weight:800"></span><button id="nextPhoto">Next →</button></div><p id="viewerCaption" style="opacity:.8"></p></div>
+
+<script>
+/* ============ ✨ ADD / REMOVE PHOTOS HERE — ONLY THIS LIST ✨ ============
+   Put the photo file in the "assets" folder, then add one line below.
+   Example: "assets/photo10.jpg",
+   No maximum. The gallery builds itself from this list.
+====================================================================== */
+const photos = [
+  "assets/photo1.jpg",
+  "assets/photo2.jpg",
+  "assets/photo3.jpg",
+  "assets/photo4.jpg",
+  "assets/photo5.jpg",
+  "assets/photo6.jpg",
+  "assets/photo7.jpg",
+  "assets/photo8.jpg",
+  "assets/photo9.jpg"
+];
+const storyLines = ["Amatullah...","I may not know everything about you yet.","But something about you made me curious to know you more.","I don't want to make unrealistic promises or pretend that I know what the future holds.","I just want a chance to know you better, have random conversations, share laughs, and create little moments worth remembering.","Maybe something beautiful can begin with a simple chance. ❤️"];
+let si=0; const storyEl=document.getElementById('storyLine');
+function showStory(i){ si=(i+storyLines.length)%storyLines.length; gsap.fromTo(storyEl,{opacity:0,y:18,scale:.98},{opacity:1,y:0,scale:1,duration:.6,ease:'power2.out'}); storyEl.textContent=storyLines[si]; }
+document.getElementById('nextStory').onclick=()=>showStory(si+1); document.getElementById('prevStory').onclick=()=>showStory(si-1);
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.create({trigger:'#story',start:'top 70%',onEnter:()=>showStory(0)});
+
+// Gallery
+const grid=document.getElementById('galleryGrid'); let current=0;
+photos.forEach((src,i)=>{ const d=document.createElement('article'); d.className='photo glass'; d.innerHTML=`<img loading="lazy" src="${src}" alt="Amatullah — little moment ${i+1}"><div class="meta"><span>Little moment</span><span class="num">${String(i+1).padStart(2,'0')} / ${String(photos.length).padStart(2,'0')}</span></div>`; d.onclick=()=>openViewer(i); grid.appendChild(d); });
+const viewer=document.getElementById('viewer'), vImg=document.getElementById('viewerImg'), vCount=document.getElementById('viewerCount');
+function openViewer(i){ current=i; vImg.src=photos[i]; vCount.textContent=`${i+1} of ${photos.length}`; document.getElementById('viewerCaption').textContent=`Little moment ${i+1} — every picture has its own little story. ❤️`; viewer.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeViewer(){ viewer.classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('closeViewer').onclick=closeViewer; viewer.addEventListener('click',e=>{ if(e.target===viewer) closeViewer(); });
+document.getElementById('prevPhoto').onclick=e=>{e.stopPropagation(); openViewer((current-1+photos.length)%photos.length)}; document.getElementById('nextPhoto').onclick=e=>{e.stopPropagation(); openViewer((current+1)%photos.length)};
+document.addEventListener('keydown',e=>{ if(!viewer.classList.contains('open')) return; if(e.key==='Escape') closeViewer(); if(e.key==='ArrowRight') openViewer((current+1)%photos.length); if(e.key==='ArrowLeft') openViewer((current-1+photos.length)%photos.length); });
+
+// THREE.JS — heart geometry + particles
+function heartShape(){ const s=new THREE.Shape(); s.moveTo(0,0.55); s.bezierCurveTo(0,0.95,-0.75,0.95,-0.75,0.45); s.bezierCurveTo(-0.75,0.05,-0.2,-0.15,0,-0.55); s.bezierCurveTo(0.2,-0.15,0.75,0.05,0.75,0.45); s.bezierCurveTo(0.75,0.95,0,0.95,0,0.55); return s; }
+function makeHeart(mat,scale=1){ const geo=new THREE.ExtrudeGeometry(heartShape(),{depth:0.55,bevelEnabled:true,bevelThickness:0.18,bevelSize:0.18,bevelSegments:5,curveSegments:24}); geo.center(); const m=new THREE.Mesh(geo,mat); m.scale.setScalar(scale); return m; }
+function makeScene(canvas, {withBigHeart=true}={}){
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene(); const camera=new THREE.PerspectiveCamera(45,1,0.1,100); camera.position.set(0,0,6);
+  scene.add(new THREE.AmbientLight(0xffffff,0.55)); const p1=new THREE.PointLight(0xff4d6d,1.6,20); p1.position.set(3,3,4); scene.add(p1); const p2=new THREE.PointLight(0xffc0a0,1.2,20); p2.position.set(-3,-2,3); scene.add(p2); const p3=new THREE.PointLight(0xff9ecb,1,20); p3.position.set(0,4,-2); scene.add(p3);
+  const glassMat=new THREE.MeshPhysicalMaterial({color:0xe81e4a,metalness:0.15,roughness:0.08,transmission:0.35,transparent:true,opacity:0.96,clearcoat:1,clearcoatRoughness:0.12,emissive:0x3a0010,emissiveIntensity:0.35});
+  const big=withBigHeart?makeHeart(glassMat,1.35):null; if(big) scene.add(big);
+  const small=[]; const miniMat=new THREE.MeshPhysicalMaterial({color:0xff5a7a,metalness:0.2,roughness:0.15,transparent:true,opacity:0.85,clearcoat:1});
+  for(let i=0;i<18;i++){ const h=makeHeart(miniMat,0.12+Math.random()*0.22); h.position.set((Math.random()-0.5)*9,(Math.random()-0.5)*6,(Math.random()-0.5)*3-1); h.userData={rs:(Math.random()-0.5)*0.01,ry:(Math.random()-0.5)*0.02,by:Math.random()*Math.PI*2,amp:0.18+Math.random()*0.3}; scene.add(h); small.push(h); }
+  const pGeo=new THREE.BufferGeometry(); const N=260; const pos=new Float32Array(N*3); for(let i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*12; pos[i*3+1]=(Math.random()-0.5)*8; pos[i*3+2]=(Math.random()-0.5)*4;} pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3)); const pts=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xffb3c6,size:0.06,transparent:true,opacity:0.85})); scene.add(pts);
+  // petals as flattened spheres
+  const petals=[]; const petalMat=new THREE.MeshStandardMaterial({color:0xff6b8a,roughness:0.4,transparent:true,opacity:0.85,side:THREE.DoubleSide});
+  for(let i=0;i<22;i++){ const pet=new THREE.Mesh(new THREE.SphereGeometry(0.18,10,8),petalMat); pet.scale.set(1,0.45,0.12); pet.position.set((Math.random()-0.5)*9,(Math.random()-0.5)*6,(Math.random()-0.5)*2); pet.userData={sp:0.4+Math.random()}; petals.push(pet); scene.add(pet); }
+  let mx=0,my=0,tx=0,ty=0; function onMove(e){ const x=(e.touches?e.touches[0].clientX:e.clientX)/innerWidth-0.5; const y=(e.touches?e.touches[0].clientY:e.clientY)/innerHeight-0.5; tx=x; ty=y; } addEventListener('pointermove',onMove); addEventListener('touchmove',onMove,{passive:true});
+  const clock=new THREE.Clock(); const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(w,h){ renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+  function tick(){ requestAnimationFrame(tick); const t=clock.getElapsedTime(); mx+=(tx-mx)*0.04; my+=(ty-my)*0.04; camera.position.x=mx*0.7; camera.position.y=-my*0.5; camera.lookAt(0,0,0);
+    const beat=reduced?1:1+0.09*Math.max(0,Math.sin(t*3.2))**3; if(big){ big.scale.setScalar(1.35*beat); big.rotation.y=t*0.35; big.position.y=Math.sin(t*0.9)*0.18; }
+    small.forEach(h=>{ h.rotation.y+=h.userData.ry; h.rotation.x+=h.userData.rs; h.position.y+=Math.sin(t+h.userData.by)*0.0015*h.userData.amp; });
+    petals.forEach((p,i)=>{ p.rotation.z+=0.008*p.userData.sp; p.rotation.y+=0.005; p.position.y-=0.008; if(p.position.y<-3.2) p.position.y=3.2; });
+    pts.rotation.y=t*0.02; renderer.render(scene,camera); }
+  tick(); return {resize,scene,camera,renderer,big};
+}
+const bg=document.getElementById('bg3d'); const bgCanvas=document.createElement('canvas'); bg.appendChild(bgCanvas);
+const bgScene=makeScene(bgCanvas,{withBigHeart:false});
+function fit(){ bgScene.resize(innerWidth,innerHeight); introScene.resize(innerWidth,innerHeight); } 
+const introCanvas=document.getElementById('introCanvas'); const introScene=makeScene(introCanvas,{withBigHeart:true});
+addEventListener('resize',fit); fit();
+// Entrance
+const enter=document.getElementById('enterBtn');
+enter.onclick=()=>{ gsap.to('#intro',{opacity:0,scale:1.04,duration:.8,ease:'power2.inOut',onComplete:()=>{ document.getElementById('intro').style.display='none'; }}); document.getElementById('main').style.visibility='visible'; gsap.from('#hero',{opacity:0,y:30,duration:1,delay:.3}); window.scrollTo(0,0); };
+// Answers + burst
+let burstDone=false;
+document.getElementById('yesBtn').onclick=()=>{ document.getElementById('yesAnswer').classList.add('show'); document.getElementById('slowAnswer').classList.remove('show'); if(!burstDone){burstDone=true; const el=document.createElement('div'); el.style.cssText='position:fixed;inset:0;z-index:120;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:42px'; el.innerHTML='❤️ 💖 ✨ 💕 🌹 ❤️ 💖'; document.body.appendChild(el); gsap.fromTo(el,{scale:.5,opacity:0},{scale:1.6,opacity:1,duration:.7,yoyo:true,repeat:1,onComplete:()=>el.remove()}); gsap.to('#question .card',{scale:1.02,duration:.25,yoyo:true,repeat:1}); } };
+document.getElementById('slowBtn').onclick=()=>{ document.getElementById('slowAnswer').classList.add('show'); document.getElementById('yesAnswer').classList.remove('show'); };
+// Scroll reveals
+gsap.utils.toArray('section .glass, section h2').forEach(el=>{ gsap.from(el,{opacity:0,y:36,duration:.9,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}}); });
+</script></body></html>
